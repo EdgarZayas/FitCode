@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+	--bg:#0f1113;
+	--panel:#16181b;
+	--muted:#9aa0a6;
+	--accent:#d32f2f; /* rojo principal */
+	--accent-dark:#b22222;
+	--glass: rgba(255,255,255,0.03);
+}
+
+@layer base{
+	html,body{height:100%;}
+	body{
+		background:var(--bg);
+		color:#fff;
+		font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+		-webkit-font-smoothing:antialiased;
+		-moz-osx-font-smoothing:grayscale;
+	}
+	a{color:var(--accent);} 
+}
+
+@layer components{
+	.card-shadow{
+		background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+		border: 1px solid rgba(255,255,255,0.04);
+		box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+		border-radius: .75rem;
+		padding: 1rem;
+	}
+
+	header .container-fluid{background:linear-gradient(90deg, rgba(0,0,0,0.25), rgba(0,0,0,0));}
+
+	.product-card{
+		display:block;
+		border-radius:.75rem;
+		overflow:hidden;
+		background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));
+		transition:transform .18s ease, box-shadow .18s ease;
+	}
+	.product-card:hover{transform:translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,0.6);}
+
+	.product-card .product-name{font-weight:600; color:#fff}
+	.product-card .price{color:var(--accent);}
+
+	.btn-danger{
+		background: linear-gradient(180deg,var(--accent),var(--accent-dark));
+		border-color: rgba(0,0,0,0.2);
+		color:#fff;
+		box-shadow: 0 6px 18px rgba(211,47,47,0.12);
+	}
+	.btn-danger:hover{background: linear-gradient(180deg,var(--accent-dark),#7f1d1d);}
+
+	.btn-outline-secondary{
+		color: #e6e6e6;
+		border-color: rgba(255,255,255,0.06);
+		background: transparent;
+	}
+
+	.badge.bg-danger{background:var(--accent); color:#fff}
+
+	.table-card{background:transparent}
+
+	.alert-success{background: linear-gradient(90deg, rgba(0,128,0,0.12), rgba(0,128,0,0.02)); border:1px solid rgba(0,128,0,0.08); color:#dff0d8}
+	.alert-danger{background: linear-gradient(90deg, rgba(211,47,47,0.08), rgba(211,47,47,0.02)); border:1px solid rgba(211,47,47,0.08); color:#ffdede}
+
+	/* Navbar avatar small tweak */
+	.dropdown .rounded-circle{border:1px solid rgba(255,255,255,0.06)}
+}
+
+@layer utilities{
+	.text-muted{color:var(--muted) !important}
+}
+
+/* Sidebar mobile overlay */
+@media (max-width: 991.98px) {
+	#appSidebar {
+		position: fixed;
+		top: 0;
+		left: 0;
+		height: 100vh;
+		z-index: 2000;
+		transform: translateX(-100%);
+		transition: transform 0.25s ease;
+	}
+
+	#appSidebar.flex {
+		transform: translateX(0);
+	}
+}
